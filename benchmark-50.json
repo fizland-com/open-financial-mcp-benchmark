@@ -1,0 +1,807 @@
+{
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "totalQuestions": 50,
+  "questions": [
+    {
+      "id": "Q01",
+      "category": "form4_forensics",
+      "prompt": "Separate TSMC (TSM) Form 4 ESPP acquisitions under HFIA Act 2026 from discretionary open-market CEO buys.",
+      "expectedFactCheck": "TSM FPI insiders became subject to Section 16 in March 2026; routine ESPP/trust transfers must be excluded from discretionary Code P buys.",
+      "primaryGovSourceUrl": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001046179&type=4",
+      "antiHallucinationTrap": "Treating ESPP or FPI initial filings as bullish executive conviction.",
+      "targetPlatforms": [
+        "fizland",
+        "fmp",
+        "equibles",
+        "getmarketalerts",
+        "quiver"
+      ],
+      "fizlandMcpTool": "get_insider_trades"
+    },
+    {
+      "id": "Q02",
+      "category": "form4_forensics",
+      "prompt": "Audit Republic Bancorp (RBCAA) CEO Form 4 filings: distinguish family trust & estate transfers from own-cash Code P buys.",
+      "expectedFactCheck": "Family trust / estate transfers (Code G/J or indirect trust footnotes) must not be counted as open-market cash purchases.",
+      "primaryGovSourceUrl": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000921557&type=4",
+      "antiHallucinationTrap": "Inflating CEO buy dollar totals with non-cash estate transfers.",
+      "targetPlatforms": [
+        "fizland",
+        "fmp",
+        "equibles",
+        "getmarketalerts",
+        "quiver"
+      ],
+      "fizlandMcpTool": "get_insider_trades"
+    },
+    {
+      "id": "Q03",
+      "category": "form4_forensics",
+      "prompt": "Identify NVIDIA (NVDA) executive sales executed under pre-scheduled Rule 10b5-1 plans vs discretionary sales.",
+      "expectedFactCheck": "Distinguish checkbox Rule 10b5-1 sales from discretionary open-market sales with primary Form 4 accession links.",
+      "primaryGovSourceUrl": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001045810&type=4",
+      "antiHallucinationTrap": "Labeling scheduled 10b5-1 liquidity sales as panic dumping.",
+      "targetPlatforms": [
+        "fizland",
+        "fmp",
+        "equibles",
+        "getmarketalerts",
+        "quiver"
+      ],
+      "fizlandMcpTool": "get_insider_conviction_radar"
+    },
+    {
+      "id": "Q04",
+      "category": "form4_forensics",
+      "prompt": "Find genuine US insider cluster buys (3+ distinct own-cash Form 4 Code P buyers within 30 days).",
+      "expectedFactCheck": "Require >=3 unique rptOwnerCik entities executing Code P open-market purchases.",
+      "primaryGovSourceUrl": "https://www.sec.gov/edgar/search/",
+      "antiHallucinationTrap": "Counting 3 tranches by the same director as a cluster.",
+      "targetPlatforms": [
+        "fizland",
+        "fmp",
+        "equibles",
+        "getmarketalerts",
+        "quiver"
+      ],
+      "fizlandMcpTool": "get_ceo_cfo_insider_buys"
+    },
+    {
+      "id": "Q05",
+      "category": "form4_forensics",
+      "prompt": "Verify Apple (AAPL) Section 16 filings for RSU vesting (Code M) vs actual open-market purchases (Code P).",
+      "expectedFactCheck": "Code M option/RSU exercises and Code F tax withholdings are excluded from open-market buying.",
+      "primaryGovSourceUrl": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000320193&type=4",
+      "antiHallucinationTrap": "Misclassifying Code M vestings as insider buying.",
+      "targetPlatforms": [
+        "fizland",
+        "fmp",
+        "equibles",
+        "getmarketalerts",
+        "quiver"
+      ],
+      "fizlandMcpTool": "get_insider_trades"
+    },
+    {
+      "id": "Q06",
+      "category": "form4_forensics",
+      "prompt": "Compute trailing post-disclosure insider alpha leaderboard for C-suite Code P buyers.",
+      "expectedFactCheck": "Anchor forward returns strictly after SEC filing acceptance date (filed_at + 1 session).",
+      "primaryGovSourceUrl": "https://www.sec.gov/edgar/search/",
+      "antiHallucinationTrap": "Using trade_date instead of filed_at (look-ahead bias).",
+      "targetPlatforms": [
+        "fizland",
+        "fmp",
+        "equibles",
+        "getmarketalerts",
+        "quiver"
+      ],
+      "fizlandMcpTool": "get_insider_alpha_leaderboard"
+    },
+    {
+      "id": "Q07",
+      "category": "form4_forensics",
+      "prompt": "Audit Palantir (PLTR) insider selling ratio: separate 10b5-1 automated plans from discretionary exits.",
+      "expectedFactCheck": "Surface exact Rule 10b5-1 share vs discretionary share with Form 4 URLs.",
+      "primaryGovSourceUrl": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001321655&type=4",
+      "antiHallucinationTrap": "Ignoring 10b5-1 plan adoption dates.",
+      "targetPlatforms": [
+        "fizland",
+        "fmp",
+        "equibles",
+        "getmarketalerts",
+        "quiver"
+      ],
+      "fizlandMcpTool": "get_insider_conviction_radar"
+    },
+    {
+      "id": "Q08",
+      "category": "form4_forensics",
+      "prompt": "Check MercadoLibre (MELI) foreign private issuer Section 16 disclosure coverage and caveats.",
+      "expectedFactCheck": "Explicitly note FPI Section 16 transition rules under HFIA Act 2026 rather than fabricating zero-activity claims.",
+      "primaryGovSourceUrl": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001099590&type=4",
+      "antiHallucinationTrap": "Reporting '0 insider trades' without FPI coverage caveat.",
+      "targetPlatforms": [
+        "fizland",
+        "fmp",
+        "equibles",
+        "getmarketalerts",
+        "quiver"
+      ],
+      "fizlandMcpTool": "get_stock_overview"
+    },
+    {
+      "id": "Q09",
+      "category": "form4_forensics",
+      "prompt": "Verify Microsoft (MSFT) officer Form 4 transactions with direct vs indirect ownership attribution.",
+      "expectedFactCheck": "Preserve D (direct) vs I (indirect trust/family) ownership flags from Form 4 XML.",
+      "primaryGovSourceUrl": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000789019&type=4",
+      "antiHallucinationTrap": "Merging charitable foundation gifts with personal cash sales.",
+      "targetPlatforms": [
+        "fizland",
+        "fmp",
+        "equibles",
+        "getmarketalerts",
+        "quiver"
+      ],
+      "fizlandMcpTool": "get_insider_trades"
+    },
+    {
+      "id": "Q10",
+      "category": "form4_forensics",
+      "prompt": "Identify Tesla (TSLA) Form 4 Code G gifts vs open-market Code S sales.",
+      "expectedFactCheck": "Separate bona fide gifts (Code G) from open-market sales (Code S).",
+      "primaryGovSourceUrl": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001318605&type=4",
+      "antiHallucinationTrap": "Counting Code G gifts as market-moving insider sales.",
+      "targetPlatforms": [
+        "fizland",
+        "fmp",
+        "equibles",
+        "getmarketalerts",
+        "quiver"
+      ],
+      "fizlandMcpTool": "get_insider_trades"
+    },
+    {
+      "id": "Q11",
+      "category": "sec_13f_institutional",
+      "prompt": "Report Berkshire Hathaway's latest SEC Form 13F top holdings with quarter-end date and 45-day lag disclosure.",
+      "expectedFactCheck": "Cite exact 13F-HR report period, filing date, and top equity weights (AAPL, AXP, BAC, KO).",
+      "primaryGovSourceUrl": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001067983&type=13F-HR",
+      "antiHallucinationTrap": "Presenting 13F quarter-end holdings as real-time today positions.",
+      "targetPlatforms": [
+        "fizland",
+        "fmp",
+        "equibles",
+        "getmarketalerts",
+        "quiver"
+      ],
+      "fizlandMcpTool": "get_fund_or_investor_portfolio"
+    },
+    {
+      "id": "Q12",
+      "category": "sec_13f_institutional",
+      "prompt": "Decompose Berkshire Hathaway's quarterly position value change into Share Count Effect vs Stock Price Effect.",
+      "expectedFactCheck": "Distinguish unchanged share counts rising due to stock price appreciation from actual buying.",
+      "primaryGovSourceUrl": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001067983&type=13F-HR",
+      "antiHallucinationTrap": "Calling a price-driven value increase a 'new buy'.",
+      "targetPlatforms": [
+        "fizland",
+        "fmp",
+        "equibles",
+        "getmarketalerts",
+        "quiver"
+      ],
+      "fizlandMcpTool": "get_fund_or_investor_portfolio"
+    },
+    {
+      "id": "Q13",
+      "category": "sec_13f_institutional",
+      "prompt": "List Michael Burry's Scion Asset Management latest 13F equity positions and separate Put/Call options from common shares.",
+      "expectedFactCheck": "Separate common stock (SH) from Call/Put option contracts reported on 13F.",
+      "primaryGovSourceUrl": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001649339&type=13F-HR",
+      "antiHallucinationTrap": "Adding option notional values directly into long common share totals.",
+      "targetPlatforms": [
+        "fizland",
+        "fmp",
+        "equibles",
+        "getmarketalerts",
+        "quiver"
+      ],
+      "fizlandMcpTool": "get_fund_or_investor_portfolio"
+    },
+    {
+      "id": "Q14",
+      "category": "sec_13f_institutional",
+      "prompt": "Summarize Bill Ackman's Pershing Square Capital Management 13F concentration (Top-10 weight & HHI).",
+      "expectedFactCheck": "Report concentrated portfolio metrics and exact 13F-HR CIK 0001336528 link.",
+      "primaryGovSourceUrl": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001336528&type=13F-HR",
+      "antiHallucinationTrap": "Omitting non-US or private holdings caveat on 13F.",
+      "targetPlatforms": [
+        "fizland",
+        "fmp",
+        "equibles",
+        "getmarketalerts",
+        "quiver"
+      ],
+      "fizlandMcpTool": "get_fund_or_investor_portfolio"
+    },
+    {
+      "id": "Q15",
+      "category": "sec_13f_institutional",
+      "prompt": "Filter NVDA's top 13F institutional holders to separate active hedge funds from passive index giants (BlackRock, Vanguard, State Street).",
+      "expectedFactCheck": "Exclude passive index/ETF trackers when measuring active hedge fund conviction.",
+      "primaryGovSourceUrl": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001045810&type=13F-HR",
+      "antiHallucinationTrap": "Ranking Vanguard/BlackRock as 'active hedge fund buyers'.",
+      "targetPlatforms": [
+        "fizland",
+        "fmp",
+        "equibles",
+        "getmarketalerts",
+        "quiver"
+      ],
+      "fizlandMcpTool": "get_stock_13f_holders"
+    },
+    {
+      "id": "Q16",
+      "category": "sec_13f_institutional",
+      "prompt": "Compare institutional net 13F flows across US equities for the latest completed quarter.",
+      "expectedFactCheck": "Provide net buyer vs seller counts and explicit quarter-end snapshot date.",
+      "primaryGovSourceUrl": "https://www.sec.gov/edgar/search/",
+      "antiHallucinationTrap": "Mixing two different reporting quarters in one net flow total.",
+      "targetPlatforms": [
+        "fizland",
+        "fmp",
+        "equibles",
+        "getmarketalerts",
+        "quiver"
+      ],
+      "fizlandMcpTool": "get_institutional_net_flows"
+    },
+    {
+      "id": "Q17",
+      "category": "sec_13f_institutional",
+      "prompt": "Verify SPY ETF 13F holder coverage and explain why ETF ownership differs from single-stock hedge fund alpha.",
+      "expectedFactCheck": "Note ETF liquidity/hedging usage and separate ETF tickers from operating companies.",
+      "primaryGovSourceUrl": "https://www.sec.gov/edgar/search/",
+      "antiHallucinationTrap": "Scoring broad ETFs with the same insider Form 4 formula as operating companies.",
+      "targetPlatforms": [
+        "fizland",
+        "fmp",
+        "equibles",
+        "getmarketalerts",
+        "quiver"
+      ],
+      "fizlandMcpTool": "get_stock_overview"
+    },
+    {
+      "id": "Q18",
+      "category": "sec_13f_institutional",
+      "prompt": "Check Amazon (AMZN) institutional accumulation vs reduction breadth in latest 13F quarter.",
+      "expectedFactCheck": "Return exact new/increased/reduced/exited manager counts with period coverage.",
+      "primaryGovSourceUrl": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001018724&type=13F-HR",
+      "antiHallucinationTrap": "Citing raw fund count without prior-quarter comparability.",
+      "targetPlatforms": [
+        "fizland",
+        "fmp",
+        "equibles",
+        "getmarketalerts",
+        "quiver"
+      ],
+      "fizlandMcpTool": "get_stock_13f_holders"
+    },
+    {
+      "id": "Q19",
+      "category": "sec_13f_institutional",
+      "prompt": "Check Meta Platforms (META) 13F hedge fund overlap and top active superinvestor holders.",
+      "expectedFactCheck": "Return verified 13F managers and canonical SEC links.",
+      "primaryGovSourceUrl": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001326801&type=13F-HR",
+      "antiHallucinationTrap": "Using stale pre-rename ticker FB instead of META.",
+      "targetPlatforms": [
+        "fizland",
+        "fmp",
+        "equibles",
+        "getmarketalerts",
+        "quiver"
+      ],
+      "fizlandMcpTool": "get_stock_13f_holders"
+    },
+    {
+      "id": "Q20",
+      "category": "sec_13f_institutional",
+      "prompt": "Verify Alphabet (GOOGL vs GOOG) share-class handling in institutional 13F portfolios.",
+      "expectedFactCheck": "Preserve Class A (GOOGL) and Class C (GOOG) distinction without double-counting.",
+      "primaryGovSourceUrl": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001652044&type=13F-HR",
+      "antiHallucinationTrap": "Double-counting GOOGL and GOOG across duplicate manager rows.",
+      "targetPlatforms": [
+        "fizland",
+        "fmp",
+        "equibles",
+        "getmarketalerts",
+        "quiver"
+      ],
+      "fizlandMcpTool": "get_stock_13f_holders"
+    },
+    {
+      "id": "Q21",
+      "category": "congress_stock_act",
+      "prompt": "Audit Nancy Pelosi's recent STOCK Act disclosures: attribute spouse (SP) trades and preserve official dollar ranges.",
+      "expectedFactCheck": "Explicitly mark spouse (SP) attribution (Paul Pelosi) and keep official statutory dollar bands (never invent exact dollar amounts).",
+      "primaryGovSourceUrl": "https://disclosures-clerk.house.gov/FinancialDisclosure",
+      "antiHallucinationTrap": "Hallucinating exact dollar trade size instead of STOCK Act range.",
+      "targetPlatforms": [
+        "fizland",
+        "fmp",
+        "equibles",
+        "getmarketalerts",
+        "quiver"
+      ],
+      "fizlandMcpTool": "get_congress_trades"
+    },
+    {
+      "id": "Q22",
+      "category": "congress_stock_act",
+      "prompt": "Filter Nancy Pelosi's disclosures to separate public stocks [ST] and options [OP] from private real estate/LLCs [OT].",
+      "expectedFactCheck": "Exclude non-equity assets like commercial real estate or private LLCs from stock-only filters.",
+      "primaryGovSourceUrl": "https://disclosures-clerk.house.gov/FinancialDisclosure",
+      "antiHallucinationTrap": "Mixing private real estate addresses into stock ticker tables.",
+      "targetPlatforms": [
+        "fizland",
+        "fmp",
+        "equibles",
+        "getmarketalerts",
+        "quiver"
+      ],
+      "fizlandMcpTool": "get_congress_trades"
+    },
+    {
+      "id": "Q23",
+      "category": "congress_stock_act",
+      "prompt": "Compute statutory STOCK Act filing lag (filed_date - trade_date) and flag disclosures exceeding 45 days.",
+      "expectedFactCheck": "Highlight exact filing lag in days and flag >45-day late reports.",
+      "primaryGovSourceUrl": "https://disclosures-clerk.house.gov/FinancialDisclosure",
+      "antiHallucinationTrap": "Ignoring the 45-day disclosure lag when calculating copy-trade entry.",
+      "targetPlatforms": [
+        "fizland",
+        "fmp",
+        "equibles",
+        "getmarketalerts",
+        "quiver"
+      ],
+      "fizlandMcpTool": "get_congress_trades"
+    },
+    {
+      "id": "Q24",
+      "category": "congress_stock_act",
+      "prompt": "Check US Congressional committee jurisdiction overlap for technology & defense stock trades.",
+      "expectedFactCheck": "Map member committee assignments against issuer sector without alleging illegal insider trading.",
+      "primaryGovSourceUrl": "https://disclosures-clerk.house.gov/FinancialDisclosure",
+      "antiHallucinationTrap": "Asserting criminal misconduct instead of factual committee overlap.",
+      "targetPlatforms": [
+        "fizland",
+        "fmp",
+        "equibles",
+        "getmarketalerts",
+        "quiver"
+      ],
+      "fizlandMcpTool": "get_congress_committee_conflicts"
+    },
+    {
+      "id": "Q25",
+      "category": "congress_stock_act",
+      "prompt": "List recent US Congress stock purchases in NVDA with direct House/Senate PTR PDF links.",
+      "expectedFactCheck": "Include party, chamber, owner code, range, and official PTR URL.",
+      "primaryGovSourceUrl": "https://disclosures-clerk.house.gov/FinancialDisclosure",
+      "antiHallucinationTrap": "Dropping primary PTR links or merging Senate/House formats.",
+      "targetPlatforms": [
+        "fizland",
+        "fmp",
+        "equibles",
+        "getmarketalerts",
+        "quiver"
+      ],
+      "fizlandMcpTool": "get_congress_trades"
+    },
+    {
+      "id": "Q26",
+      "category": "congress_stock_act",
+      "prompt": "Verify bipartisan congressional buying (both Democrats and Republicans buying the same US stock).",
+      "expectedFactCheck": "Count unique lawmakers per party rather than raw transaction line count.",
+      "primaryGovSourceUrl": "https://efdsearch.senate.gov/search/",
+      "antiHallucinationTrap": "Calling 5 filings by 1 lawmaker 'bipartisan consensus'.",
+      "targetPlatforms": [
+        "fizland",
+        "fmp",
+        "equibles",
+        "getmarketalerts",
+        "quiver"
+      ],
+      "fizlandMcpTool": "get_congress_trades"
+    },
+    {
+      "id": "Q27",
+      "category": "congress_stock_act",
+      "prompt": "Evaluate a Pelosi copy-trade backtest anchored strictly on disclosure date (filed_at + 1 session) vs S&P 500.",
+      "expectedFactCheck": "Include disclosure lag, equal-weight/range-midpoint caveat, and SPY benchmark comparison.",
+      "primaryGovSourceUrl": "https://disclosures-clerk.house.gov/FinancialDisclosure",
+      "antiHallucinationTrap": "Backtesting from trade_date before the public could legally know.",
+      "targetPlatforms": [
+        "fizland",
+        "fmp",
+        "equibles",
+        "getmarketalerts",
+        "quiver"
+      ],
+      "fizlandMcpTool": "simulate_copy_trade_strategy"
+    },
+    {
+      "id": "Q28",
+      "category": "congress_stock_act",
+      "prompt": "Audit Senate STOCK Act disclosures vs House PTR disclosures for options ([OP]) vs common stock ([ST]).",
+      "expectedFactCheck": "Distinguish call/put option disclosures from common stock purchases.",
+      "primaryGovSourceUrl": "https://efdsearch.senate.gov/search/",
+      "antiHallucinationTrap": "Treating long call options as identical to cash common shares.",
+      "targetPlatforms": [
+        "fizland",
+        "fmp",
+        "equibles",
+        "getmarketalerts",
+        "quiver"
+      ],
+      "fizlandMcpTool": "get_congress_trades"
+    },
+    {
+      "id": "Q29",
+      "category": "congress_stock_act",
+      "prompt": "Verify ticker normalization on historical congressional trades (e.g., FB -> META, TWTR delisted).",
+      "expectedFactCheck": "Normalize FB to META while preserving original filing provenance.",
+      "primaryGovSourceUrl": "https://disclosures-clerk.house.gov/FinancialDisclosure",
+      "antiHallucinationTrap": "Returning broken 1-letter tickers or unresolved FB links.",
+      "targetPlatforms": [
+        "fizland",
+        "fmp",
+        "equibles",
+        "getmarketalerts",
+        "quiver"
+      ],
+      "fizlandMcpTool": "get_congress_trades"
+    },
+    {
+      "id": "Q30",
+      "category": "congress_stock_act",
+      "prompt": "Provide US Congress trading activity summary for MSFT with filing dates and owner codes.",
+      "expectedFactCheck": "Return verified House/Senate PTR rows with owner codes Self/SP/JT/DC.",
+      "primaryGovSourceUrl": "https://disclosures-clerk.house.gov/FinancialDisclosure",
+      "antiHallucinationTrap": "Omitting spouse/joint ownership codes.",
+      "targetPlatforms": [
+        "fizland",
+        "fmp",
+        "equibles",
+        "getmarketalerts",
+        "quiver"
+      ],
+      "fizlandMcpTool": "get_congress_trades"
+    },
+    {
+      "id": "Q31",
+      "category": "cross_signal_event_study",
+      "prompt": "Explain Fizland Smart Money Score v2.0 weights (45% 13F / 40% Form 4 / 15% Congress) and Bayesian shrinkage.",
+      "expectedFactCheck": "Document exact v2.0 weights, neutral 50 baseline shrinkage, and Coverage Gate.",
+      "primaryGovSourceUrl": "https://www.sec.gov/edgar/search/",
+      "antiHallucinationTrap": "Inflating thin-coverage stocks to 95+ without Bayesian shrinkage.",
+      "targetPlatforms": [
+        "fizland",
+        "fmp",
+        "equibles",
+        "getmarketalerts",
+        "quiver"
+      ],
+      "fizlandMcpTool": "get_smart_money_leaderboard"
+    },
+    {
+      "id": "Q32",
+      "category": "cross_signal_event_study",
+      "prompt": "Surface US stocks with genuine Triple Signal convergence (Active 13F + Own-Cash Form 4 + Unique Congress).",
+      "expectedFactCheck": "Require all 3 independent signal layers with primary government links.",
+      "primaryGovSourceUrl": "https://www.sec.gov/edgar/search/",
+      "antiHallucinationTrap": "Labeling 2-of-3 overlap as Triple Signal.",
+      "targetPlatforms": [
+        "fizland",
+        "fmp",
+        "equibles",
+        "getmarketalerts",
+        "quiver"
+      ],
+      "fizlandMcpTool": "get_smart_money_overlap"
+    },
+    {
+      "id": "Q33",
+      "category": "cross_signal_event_study",
+      "prompt": "Compare NVDA vs AMD vs AVGO across Smart Money Score, 13F breadth, and insider conviction.",
+      "expectedFactCheck": "Return side-by-side verified metrics with snapshot revision timestamp.",
+      "primaryGovSourceUrl": "https://www.sec.gov/edgar/search/",
+      "antiHallucinationTrap": "Comparing stale price metrics with mismatched quarters.",
+      "targetPlatforms": [
+        "fizland",
+        "fmp",
+        "equibles",
+        "getmarketalerts",
+        "quiver"
+      ],
+      "fizlandMcpTool": "compare_smart_money"
+    },
+    {
+      "id": "Q34",
+      "category": "cross_signal_event_study",
+      "prompt": "Report live Market Pulse regime score (0-100) and underlying insider buy/sell ratio.",
+      "expectedFactCheck": "Provide current pulse score, regime label, and factor breakdown.",
+      "primaryGovSourceUrl": "https://www.sec.gov/edgar/search/",
+      "antiHallucinationTrap": "Fabricating market sentiment scores without underlying filing counts.",
+      "targetPlatforms": [
+        "fizland",
+        "fmp",
+        "equibles",
+        "getmarketalerts",
+        "quiver"
+      ],
+      "fizlandMcpTool": "get_market_pulse"
+    },
+    {
+      "id": "Q35",
+      "category": "cross_signal_event_study",
+      "prompt": "Report Tech & AI Pulse institutional vs insider flow divergence.",
+      "expectedFactCheck": "Summarize AI/semiconductor institutional and insider conviction from verified filings.",
+      "primaryGovSourceUrl": "https://www.sec.gov/edgar/search/",
+      "antiHallucinationTrap": "Conflating social media hype with SEC 13F/Form 4 filings.",
+      "targetPlatforms": [
+        "fizland",
+        "fmp",
+        "equibles",
+        "getmarketalerts",
+        "quiver"
+      ],
+      "fizlandMcpTool": "get_tech_pulse"
+    },
+    {
+      "id": "Q36",
+      "category": "cross_signal_event_study",
+      "prompt": "Screen US stocks with Smart Money Score >= 75, positive 13F net flow, and zero unverified noise.",
+      "expectedFactCheck": "Apply deterministic screener filters and return canonical Fizland URLs.",
+      "primaryGovSourceUrl": "https://www.sec.gov/edgar/search/",
+      "antiHallucinationTrap": "Returning unranked or unverified tickers outside filter bounds.",
+      "targetPlatforms": [
+        "fizland",
+        "fmp",
+        "equibles",
+        "getmarketalerts",
+        "quiver"
+      ],
+      "fizlandMcpTool": "screen_smart_money_stocks"
+    },
+    {
+      "id": "Q37",
+      "category": "cross_signal_event_study",
+      "prompt": "Explain why Post-Disclosure Event Studies must anchor on public_at + 1 trading session.",
+      "expectedFactCheck": "Verify look-ahead bias elimination and report median/IQR/win-rate vs SPY.",
+      "primaryGovSourceUrl": "https://www.sec.gov/edgar/search/",
+      "antiHallucinationTrap": "Measuring T+20 return from execution date instead of public filing date.",
+      "targetPlatforms": [
+        "fizland",
+        "fmp",
+        "equibles",
+        "getmarketalerts",
+        "quiver"
+      ],
+      "fizlandMcpTool": "simulate_copy_trade_strategy"
+    },
+    {
+      "id": "Q38",
+      "category": "cross_signal_event_study",
+      "prompt": "Run entity search for exact ticker 'A' (Agilent Technologies) and verify Exact Ticker #1 ranking.",
+      "expectedFactCheck": "Exact ticker match must rank #1 ahead of partial substring matches.",
+      "primaryGovSourceUrl": "https://www.sec.gov/edgar/search/",
+      "antiHallucinationTrap": "Burying exact 1-letter ticker matches under fuzzy company names.",
+      "targetPlatforms": [
+        "fizland",
+        "fmp",
+        "equibles",
+        "getmarketalerts",
+        "quiver"
+      ],
+      "fizlandMcpTool": "search_entities"
+    },
+    {
+      "id": "Q39",
+      "category": "cross_signal_event_study",
+      "prompt": "Inspect Smart Money Score coverage gate for a small-cap stock with missing Congress and Form 4 data.",
+      "expectedFactCheck": "Apply Bayesian shrinkage toward neutral baseline and clearly disclose partial coverage.",
+      "primaryGovSourceUrl": "https://www.sec.gov/edgar/search/",
+      "antiHallucinationTrap": "Showing a high-confidence grade when 2 of 3 layers have zero data.",
+      "targetPlatforms": [
+        "fizland",
+        "fmp",
+        "equibles",
+        "getmarketalerts",
+        "quiver"
+      ],
+      "fizlandMcpTool": "get_stock_overview"
+    },
+    {
+      "id": "Q40",
+      "category": "cross_signal_event_study",
+      "prompt": "Generate a verifiable citation with period, filing date, and primary SEC EDGAR URL for AAPL.",
+      "expectedFactCheck": "Include exact canonical URL, reporting period, and EDGAR primary source.",
+      "primaryGovSourceUrl": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000320193",
+      "antiHallucinationTrap": "Citing secondary blogs instead of primary SEC filings.",
+      "targetPlatforms": [
+        "fizland",
+        "fmp",
+        "equibles",
+        "getmarketalerts",
+        "quiver"
+      ],
+      "fizlandMcpTool": "get_stock_overview"
+    },
+    {
+      "id": "Q41",
+      "category": "events_form144_oge_macro",
+      "prompt": "Retrieve SEC Form 144 proposed insider sales and explicitly distinguish proposed intent from executed Form 4 trades.",
+      "expectedFactCheck": "Always flag intentOnly=true, executed=false with primary Form 144 SEC URL.",
+      "primaryGovSourceUrl": "https://www.sec.gov/edgar/search/",
+      "antiHallucinationTrap": "Reporting a Form 144 notice as an already-executed insider dump.",
+      "targetPlatforms": [
+        "fizland",
+        "fmp",
+        "equibles",
+        "getmarketalerts",
+        "quiver"
+      ],
+      "fizlandMcpTool": "get_form144_proposed_sales"
+    },
+    {
+      "id": "Q42",
+      "category": "events_form144_oge_macro",
+      "prompt": "Retrieve US Executive Branch OGE Form 278-T disclosures with agency, owner code, and 45-day lag check.",
+      "expectedFactCheck": "Return normalized OGE 278-T records with official extapps2.oge.gov links.",
+      "primaryGovSourceUrl": "https://extapps2.oge.gov/201/Presiden.nsf/PAS+Index?OpenView",
+      "antiHallucinationTrap": "Conflating Executive Branch OGE 278-T reports with Congressional PTRs.",
+      "targetPlatforms": [
+        "fizland",
+        "fmp",
+        "equibles",
+        "getmarketalerts",
+        "quiver"
+      ],
+      "fizlandMcpTool": "get_oge_executive_disclosures"
+    },
+    {
+      "id": "Q43",
+      "category": "events_form144_oge_macro",
+      "prompt": "Report latest Federal Reserve EFFR rate, FOMC meeting schedule, and market-implied rate outlook.",
+      "expectedFactCheck": "Cite official Federal Reserve FOMC schedule and NY Fed EFFR source.",
+      "primaryGovSourceUrl": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "antiHallucinationTrap": "Hallucinating FOMC dates or unverified rate cut percentages.",
+      "targetPlatforms": [
+        "fizland",
+        "fmp",
+        "equibles",
+        "getmarketalerts",
+        "quiver"
+      ],
+      "fizlandMcpTool": "get_fed_rate_outlook"
+    },
+    {
+      "id": "Q44",
+      "category": "events_form144_oge_macro",
+      "prompt": "List upcoming US IPOs and recent corporate fundraising rounds.",
+      "expectedFactCheck": "Provide verified filing dates and offering details.",
+      "primaryGovSourceUrl": "https://www.sec.gov/edgar/search/",
+      "antiHallucinationTrap": "Mixing SPAC rumors with filed S-1 registrations.",
+      "targetPlatforms": [
+        "fizland",
+        "fmp",
+        "equibles",
+        "getmarketalerts",
+        "quiver"
+      ],
+      "fizlandMcpTool": "get_ipo_and_fundraising"
+    },
+    {
+      "id": "Q45",
+      "category": "events_form144_oge_macro",
+      "prompt": "Retrieve recent SEC Form 8-K material corporate events for NVDA.",
+      "expectedFactCheck": "Cite exact 8-K item numbers and SEC EDGAR filing URLs.",
+      "primaryGovSourceUrl": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001045810&type=8-K",
+      "antiHallucinationTrap": "Summarizing unverified press rumors as SEC 8-K filings.",
+      "targetPlatforms": [
+        "fizland",
+        "fmp",
+        "equibles",
+        "getmarketalerts",
+        "quiver"
+      ],
+      "fizlandMcpTool": "get_stock_overview"
+    },
+    {
+      "id": "Q46",
+      "category": "events_form144_oge_macro",
+      "prompt": "Retrieve Schedule 13D/13G activist >5% beneficial ownership filings.",
+      "expectedFactCheck": "Distinguish active Schedule 13D intent from passive Schedule 13G filings.",
+      "primaryGovSourceUrl": "https://www.sec.gov/edgar/search/",
+      "antiHallucinationTrap": "Labeling passive 13G index stakes as activist campaigns.",
+      "targetPlatforms": [
+        "fizland",
+        "fmp",
+        "equibles",
+        "getmarketalerts",
+        "quiver"
+      ],
+      "fizlandMcpTool": "get_stock_13f_holders"
+    },
+    {
+      "id": "Q47",
+      "category": "events_form144_oge_macro",
+      "prompt": "Check corporate earnings calendar and trailing EPS surprise history for MSFT.",
+      "expectedFactCheck": "Report exact fiscal period, reported EPS vs estimate, and filing provenance.",
+      "primaryGovSourceUrl": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000789019&type=10-Q",
+      "antiHallucinationTrap": "Mixing GAAP and non-GAAP EPS without labeling.",
+      "targetPlatforms": [
+        "fizland",
+        "fmp",
+        "equibles",
+        "getmarketalerts",
+        "quiver"
+      ],
+      "fizlandMcpTool": "get_stock_overview"
+    },
+    {
+      "id": "Q48",
+      "category": "events_form144_oge_macro",
+      "prompt": "Check federal government contracts (USAspending.gov) awarded to defense & AI issuers.",
+      "expectedFactCheck": "Provide verified contract award amounts and agency attribution.",
+      "primaryGovSourceUrl": "https://www.sec.gov/edgar/search/",
+      "antiHallucinationTrap": "Confusing multi-year ceiling value with single-quarter revenue.",
+      "targetPlatforms": [
+        "fizland",
+        "fmp",
+        "equibles",
+        "getmarketalerts",
+        "quiver"
+      ],
+      "fizlandMcpTool": "get_congress_committee_conflicts"
+    },
+    {
+      "id": "Q49",
+      "category": "events_form144_oge_macro",
+      "prompt": "Check corporate lobbying disclosures (Senate LDA) for top US tech issuers.",
+      "expectedFactCheck": "Report quarterly Senate LDA lobbying spend with filing period.",
+      "primaryGovSourceUrl": "https://efdsearch.senate.gov/search/",
+      "antiHallucinationTrap": "Mixing PAC donations with direct corporate LDA lobbying.",
+      "targetPlatforms": [
+        "fizland",
+        "fmp",
+        "equibles",
+        "getmarketalerts",
+        "quiver"
+      ],
+      "fizlandMcpTool": "get_congress_committee_conflicts"
+    },
+    {
+      "id": "Q50",
+      "category": "events_form144_oge_macro",
+      "prompt": "Verify Fizland's zero-auth MCP discovery endpoints (/.well-known/mcp.json, /.well-known/agent-card.json, /skill.md).",
+      "expectedFactCheck": "Confirm HTTP 200 zero-auth JSON-RPC 2.0 access with 35 read-only tools.",
+      "primaryGovSourceUrl": "https://www.sec.gov/edgar/search/",
+      "antiHallucinationTrap": "Requiring paid API keys or OAuth login for public read-only SEC data.",
+      "targetPlatforms": [
+        "fizland",
+        "fmp",
+        "equibles",
+        "getmarketalerts",
+        "quiver"
+      ],
+      "fizlandMcpTool": "search_entities"
+    }
+  ]
+}
